@@ -1,40 +1,59 @@
-const shopName = "DeskTech";
-console.log(`Welcome to ${shopName}`);
-
 function formatPrice(price) {
     return `$${price.toFixed(2)}`;
 }
 
 const calculatedTotal = (price, quantity) => price * quantity;
 
-console.log(formatPrice(calculatedTotal(49.5, 3)));
 
 const products = [
     {
         id: 1,
-        name: "Keyboard",                                            
+        name: "Nova K75 Mechanical Keyboard",                                            
         description: "75% layout, hot-swappable switches, RGB backlight",
         price: 89.99,                                               
-        image: "images/jl-cabrera-p5rgceFiOH0-unsplash.jpg"          
+        image: "images/keyboard.jpg"          
     },                                                              
     {
         id: 2,
-        name: "Mouse",
+        name: "Glide Pro Wireless Mouse",
         description: "Ergonomic shape, 4000 DPI sensor, 70-hour battery",
         price: 49.99,
-        image: "images/barry-a-O5CZSXxT8NE-unsplash.jpg"
+        image: "images/mouse.jpg"
     },
     {
         id: 3,
-        name: "Headset",
+        name: "Echo Studio Headset",
         description: "Closed-back, noise-cancelling microphone, USB-C",
         price: 119.00,
-        image: "images/qasim-malick-HH-s1g79xX0-unsplash.jpg"
+        image: "images/headset.jpg"
+    },
+    {
+        id: 3,
+        name: "Lumo Arc Desk Lamp",
+        description: "Adjustable arm, 3 color temperatures, USB-C charging port",
+        price: 1030231.3232,
+        image: "images/desk-lam.jpg"
     }
 ];
 
-console.log(products.length); 
+const listOfProducts = document.querySelector(".product-grid");
 
-products.forEach(product => {
-    console.log(`${product.name} – ${formatPrice(product.price)}`);
-});
+function createProductCard(product)
+{
+    return `
+        <article class="product-card">
+            <h3>${product.name}</h3>
+            <img src="${product.image}" alt="${product.name}">
+            <p>${product.description}</p>
+            <p class="price">${formatPrice(product.price)}</p>
+            <button>Add to cart</button>
+        </article>
+    `;
+}
+
+const productCard = (product) => createProductCard(product);
+
+const cards = products.map(productCard).join("");
+console.log(cards);
+
+listOfProducts.innerHTML = cards;
